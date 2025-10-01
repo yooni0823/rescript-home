@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>레이어 팝업 예제</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f4f7fb;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* 버튼 */
+        .btn {
+            padding: 12px 24px;
+            background: #4a90e2;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background: #357ab8;
+        }
+
+        /* 오버레이 */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        /* 팝업 */
+        .popup {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease;
+        }
+        .popup h2 {
+            margin-bottom: 15px;
+            font-size: 20px;
+            color: #333;
+        }
+        .popup p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .popup .close-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #ff6b6b;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .popup .close-btn:hover {
+            background: #e14c4c;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+<!-- 버튼 -->
+<button class="btn" data-popup="popup1">팝업 열기 1</button>
+<button class="btn" data-popup="popup2">팝업 열기 2</button>
+
+<!-- 오버레이 + 팝업1 -->
+<div class="overlay" id="popup1">
+    <div class="popup">
+        <h2>첫 번째 팝업</h2>
+        <p>이곳은 첫 번째 레이어 팝업입니다.</p>
+        <button class="close-btn">닫기</button>
+    </div>
+</div>
+
+<!-- 오버레이 + 팝업2 -->
+<div class="overlay" id="popup2">
+    <div class="popup">
+        <h2>두 번째 팝업</h2>
+        <p>이곳은 두 번째 레이어 팝업입니다.</p>
+        <button class="close-btn">닫기</button>
+    </div>
+</div>
+
+<script>
+    // 버튼 클릭 시 해당 팝업 열기
+    document.querySelectorAll(".btn").forEach(button => {
+        button.addEventListener("click", () => {
+            const popupId = button.dataset.popup;
+            document.getElementById(popupId).style.display = "flex";
+        });
+    });
+
+    // 닫기 버튼 & 오버레이 클릭 시 닫기
+    document.querySelectorAll(".overlay").forEach(overlay => {
+        overlay.addEventListener("click", e => {
+            if (e.target.classList.contains("overlay") || e.target.classList.contains("close-btn")) {
+                overlay.style.display = "none";
+            }
+        });
+    });
+</script>
+</body>
+</html>

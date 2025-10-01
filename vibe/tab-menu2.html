@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탭 메뉴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 800px;
+            overflow: hidden;
+        }
+
+        .tab-header {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 20px;
+            background: transparent;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            background: white;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: scaleX(0);
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .tab-content {
+            padding: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .tab-content p {
+            color: #666;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="tab-header">
+        <button class="tab-button active" onclick="openTab(event, 'tab1')">
+            홈
+        </button>
+        <button class="tab-button" onclick="openTab(event, 'tab2')">
+            서비스
+        </button>
+        <button class="tab-button" onclick="openTab(event, 'tab3')">
+            문의하기
+        </button>
+    </div>
+
+    <div id="tab1" class="tab-content active">
+        <div class="icon">🏠</div>
+        <h2>환영합니다!</h2>
+        <p>저희 웹사이트를 방문해 주셔서 감사합니다. 이곳은 홈 탭입니다.</p>
+        <p>다양한 정보와 서비스를 제공하고 있으며, 위의 탭 메뉴를 통해 쉽게 이동하실 수 있습니다.</p>
+        <p>궁금하신 사항이 있으시면 언제든지 문의해 주세요.</p>
+    </div>
+
+    <div id="tab2" class="tab-content">
+        <div class="icon">⚙️</div>
+        <h2>서비스 안내</h2>
+        <p>우리는 고객 맞춤형 솔루션을 제공합니다.</p>
+        <p>전문적인 컨설팅부터 기술 지원까지, 다양한 서비스를 경험해보세요.</p>
+        <p>최고의 품질과 신속한 대응으로 고객 만족을 실현합니다.</p>
+    </div>
+
+    <div id="tab3" class="tab-content">
+        <div class="icon">📧</div>
+        <h2>문의하기</h2>
+        <p>궁금하신 사항이 있으신가요? 언제든지 연락 주세요!</p>
+        <p>이메일: contact@example.com</p>
+        <p>전화: 02-1234-5678</p>
+        <p>평일 09:00 - 18:00 운영</p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        const contents = document.getElementsByClassName('tab-content');
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove('active');
+        }
+
+        const buttons = document.getElementsByClassName('tab-button');
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove('active');
+        }
+
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+</body>
+</html>

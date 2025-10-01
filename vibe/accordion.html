@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>밝은 아코디언 메뉴 (ul-li)</title>
+    <style>
+        :root{
+            --bg: #f5f7fb;
+            --panel: #ffffff;
+            --text: #2c2f33;
+            --muted: #555f6a;
+            --brand: #2d7df6;
+            --border: #d9e1ec;
+            --radius: 12px;
+            --shadow: 0 4px 16px rgba(0,0,0,.08);
+            --speed: 220ms;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+            margin:0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, Apple SD Gothic Neo, "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+            background: var(--bg);
+            color:var(--text);
+            display:flex; align-items:center; justify-content:center;
+            padding:32px;
+        }
+
+        .accordion{
+            width:min(720px, 100%);
+            background: var(--panel);
+            border:1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            list-style:none;
+            margin:0;
+            padding:0;
+            overflow:hidden;
+        }
+
+        .acc-item + .acc-item{border-top:1px solid var(--border)}
+
+        .acc-header{
+            width:100%;
+            appearance:none;
+            background:transparent;
+            color:inherit;
+            border:0;
+            padding:20px 56px 20px 20px;
+            font-size:16px;
+            text-align:left;
+            cursor:pointer;
+            position:relative;
+            display:flex; align-items:center; gap:12px;
+            background:#fafbfe;
+        }
+        .acc-header:focus-visible{
+            outline:2px solid var(--brand);
+            outline-offset:-2px;
+            background:#f0f4ff;
+        }
+        .acc-header .badge{
+            display:inline-block;
+            font-size:12px;
+            padding:3px 8px;
+            border-radius:999px;
+            background:#f3f6fb;
+            border:1px solid var(--border);
+            color:var(--brand);
+        }
+
+        .chevron{
+            position:absolute;
+            right:16px; top:50%;
+            transform:translateY(-50%) rotate(0deg);
+            width:22px; height:22px;
+            display:grid; place-items:center;
+            transition: transform var(--speed) ease;
+        }
+        .acc-header[aria-expanded="true"] .chevron{
+            transform:translateY(-50%) rotate(180deg);
+        }
+        .chevron svg{width:16px; height:16px; opacity:.7; }
+
+        .acc-panel{
+            background:#fff;
+            padding:0 20px;
+            color:var(--muted);
+            line-height:1.7;
+            height:0;
+            overflow:hidden;
+            transition: height var(--speed) ease;
+        }
+        .acc-panel > .panel-inner{
+            padding:16px 0 22px;
+        }
+
+        .acc-item.is-open .acc-header{
+            background:#eef3ff;
+        }
+        .acc-item.is-open .acc-header .title{
+            color:#1e4db7;
+        }
+        .title{font-weight:600}
+    </style>
+</head>
+<body>
+
+<ul class="accordion" id="accordion">
+    <li class="acc-item is-open">
+        <button class="acc-header"
+                id="acc-btn-1"
+                aria-expanded="true"
+                aria-controls="acc-panel-1">
+            <span class="badge">01</span>
+            <span class="title">첫 번째 아코디언 (기본 열림)</span>
+            <span class="chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        </button>
+        <div class="acc-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1">
+            <div class="panel-inner">
+                첫 번째 패널 내용입니다. UL/LI 구조로 바꾼 버전입니다.
+            </div>
+        </div>
+    </li>
+
+    <li class="acc-item">
+        <button class="acc-header"
+                id="acc-btn-2"
+                aria-expanded="false"
+                aria-controls="acc-panel-2">
+            <span class="badge">02</span>
+            <span class="title">두 번째 아코디언</span>
+            <span class="chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        </button>
+        <div class="acc-panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+            <div class="panel-inner">
+                두 번째 패널 내용입니다.
+            </div>
+        </div>
+    </li>
+
+    <li class="acc-item">
+        <button class="acc-header"
+                id="acc-btn-3"
+                aria-expanded="false"
+                aria-controls="acc-panel-3">
+            <span class="badge">03</span>
+            <span class="title">세 번째 아코디언</span>
+            <span class="chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        </button>
+        <div class="acc-panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+            <div class="panel-inner">
+                세 번째 패널 내용입니다.
+            </div>
+        </div>
+    </li>
+
+    <li class="acc-item">
+        <button class="acc-header"
+                id="acc-btn-4"
+                aria-expanded="false"
+                aria-controls="acc-panel-4">
+            <span class="badge">04</span>
+            <span class="title">네 번째 아코디언</span>
+            <span class="chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        </button>
+        <div class="acc-panel" id="acc-panel-4" role="region" aria-labelledby="acc-btn-4" hidden>
+            <div class="panel-inner">
+                네 번째 패널 내용입니다.
+            </div>
+        </div>
+    </li>
+
+    <li class="acc-item">
+        <button class="acc-header"
+                id="acc-btn-5"
+                aria-expanded="false"
+                aria-controls="acc-panel-5">
+            <span class="badge">05</span>
+            <span class="title">다섯 번째 아코디언</span>
+            <span class="chevron" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        </button>
+        <div class="acc-panel" id="acc-panel-5" role="region" aria-labelledby="acc-btn-5" hidden>
+            <div class="panel-inner">
+                다섯 번째 패널 내용입니다.
+            </div>
+        </div>
+    </li>
+</ul>
+
+<script>
+    const accordion = document.getElementById('accordion');
+    const items = Array.from(accordion.querySelectorAll('.acc-item'));
+    const headers = items.map(i => i.querySelector('.acc-header'));
+
+    function openPanel(item){
+        const btn = item.querySelector('.acc-header');
+        const panel = item.querySelector('.acc-panel');
+        const inner = panel.querySelector('.panel-inner');
+        if (btn.getAttribute('aria-expanded') === 'true') return;
+        items.forEach(i => { if(i !== item) closePanel(i); });
+        item.classList.add('is-open');
+        btn.setAttribute('aria-expanded','true');
+        panel.hidden = false;
+        panel.style.height = '0px';
+        requestAnimationFrame(()=>{ panel.style.height = inner.scrollHeight+'px'; });
+        panel.addEventListener('transitionend', function onEnd(e){
+            if(e.propertyName==='height'){
+                panel.style.height = 'auto';
+                panel.removeEventListener('transitionend', onEnd);
+            }
+        });
+    }
+    function closePanel(item){
+        const btn = item.querySelector('.acc-header');
+        const panel = item.querySelector('.acc-panel');
+        const inner = panel.querySelector('.panel-inner');
+        if(btn.getAttribute('aria-expanded')==='false') return;
+        btn.setAttribute('aria-expanded','false');
+        item.classList.remove('is-open');
+        panel.style.height = inner.scrollHeight+'px';
+        requestAnimationFrame(()=>{ panel.style.height = '0px'; });
+        panel.addEventListener('transitionend', function onEnd(e){
+            if(e.propertyName==='height'){
+                panel.hidden = true;
+                panel.removeEventListener('transitionend', onEnd);
+            }
+        });
+    }
+    headers.forEach((btn, idx)=>{
+        btn.addEventListener('click',()=>{
+            const item = items[idx];
+            const expanded = btn.getAttribute('aria-expanded')==='true';
+            expanded ? closePanel(item) : openPanel(item);
+        });
+    });
+    // 초기 상태
+    items.forEach((item,i)=>{
+        const btn = item.querySelector('.acc-header');
+        const panel = item.querySelector('.acc-panel');
+        if(i===0){
+            btn.setAttribute('aria-expanded','true');
+            item.classList.add('is-open');
+            panel.hidden=false;
+            panel.style.height='auto';
+        }else{
+            btn.setAttribute('aria-expanded','false');
+            panel.hidden=true;
+            panel.style.height='0px';
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스와이퍼 슬라이드</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .swiper-container {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .swiper-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .slide-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .slide-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .slide-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .slide-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .slide-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .swiper-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #333;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .swiper-button:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .swiper-button:focus {
+            outline: 3px solid #333;
+            outline-offset: 3px;
+        }
+
+        .swiper-button:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+
+        .swiper-button-prev {
+            left: 20px;
+        }
+
+        .swiper-button-next {
+            right: 20px;
+        }
+
+        .swiper-pagination {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .swiper-pagination-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .swiper-pagination-dot:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+
+        .swiper-pagination-dot:focus {
+            outline: 3px solid #333;
+            outline-offset: 3px;
+        }
+
+        .swiper-pagination-dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="swiper-container" role="region" aria-label="이미지 슬라이더" aria-roledescription="carousel">
+    <div class="swiper-wrapper">
+        <div class="swiper-slide slide-1" role="group" aria-roledescription="slide" aria-label="1번 슬라이드">1</div>
+        <div class="swiper-slide slide-2" role="group" aria-roledescription="slide" aria-label="2번 슬라이드">2</div>
+        <div class="swiper-slide slide-3" role="group" aria-roledescription="slide" aria-label="3번 슬라이드">3</div>
+        <div class="swiper-slide slide-4" role="group" aria-roledescription="slide" aria-label="4번 슬라이드">4</div>
+        <div class="swiper-slide slide-5" role="group" aria-roledescription="slide" aria-label="5번 슬라이드">5</div>
+    </div>
+
+    <button class="swiper-button swiper-button-prev" aria-label="이전 슬라이드">‹</button>
+    <button class="swiper-button swiper-button-next" aria-label="다음 슬라이드">›</button>
+
+    <div class="swiper-pagination" role="tablist" aria-label="슬라이드 선택">
+        <button class="swiper-pagination-dot active" data-index="0" role="tab" aria-label="1번 슬라이드로 이동" aria-selected="true"></button>
+        <button class="swiper-pagination-dot" data-index="1" role="tab" aria-label="2번 슬라이드로 이동" aria-selected="false"></button>
+        <button class="swiper-pagination-dot" data-index="2" role="tab" aria-label="3번 슬라이드로 이동" aria-selected="false"></button>
+        <button class="swiper-pagination-dot" data-index="3" role="tab" aria-label="4번 슬라이드로 이동" aria-selected="false"></button>
+        <button class="swiper-pagination-dot" data-index="4" role="tab" aria-label="5번 슬라이드로 이동" aria-selected="false"></button>
+    </div>
+
+    <div class="sr-only" aria-live="polite" aria-atomic="true" id="slide-status"></div>
+</div>
+
+<script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.swiper-slide');
+    const wrapper = document.querySelector('.swiper-wrapper');
+    const dots = document.querySelectorAll('.swiper-pagination-dot');
+    const totalSlides = slides.length;
+
+    function updateSlider() {
+        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        // 슬라이드 aria-hidden 업데이트
+        slides.forEach((slide, index) => {
+            if (index === currentIndex) {
+                slide.removeAttribute('aria-hidden');
+                slide.setAttribute('tabindex', '0');
+            } else {
+                slide.setAttribute('aria-hidden', 'true');
+                slide.setAttribute('tabindex', '-1');
+            }
+        });
+
+        // 도트 상태 업데이트
+        dots.forEach((dot, index) => {
+            const isActive = index === currentIndex;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-selected', isActive);
+        });
+
+        // 스크린 리더 알림
+        const statusElement = document.getElementById('slide-status');
+        statusElement.textContent = `${currentIndex + 1}번 슬라이드, 총 ${totalSlides}개 중`;
+    }
+
+    document.querySelector('.swiper-button-prev').addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+        updateSlider();
+    });
+
+    document.querySelector('.swiper-button-next').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateSlider();
+    });
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', (e) => {
+            currentIndex = parseInt(e.target.dataset.index);
+            updateSlider();
+        });
+    });
+
+    // 키보드 내비게이션
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateSlider();
+        } else if (e.key === 'ArrowRight') {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateSlider();
+        }
+    });
+</script>
+</body>
+</html>

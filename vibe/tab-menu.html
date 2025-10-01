@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>탭 메뉴</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f5f7fa;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .tab-container {
+            width: 500px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        /* 탭 버튼 영역 */
+        .tab-header {
+            display: flex;
+            background: #f0f0f0;
+        }
+        .tab-header button {
+            flex: 1;
+            padding: 15px 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .tab-header button.active {
+            background: #fff;
+            color: #007BFF;
+            font-weight: 600;
+            border-bottom: 3px solid #007BFF;
+        }
+
+        /* 탭 콘텐츠 영역 */
+        .tab-content {
+            padding: 20px;
+            display: none;
+            animation: fade 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(10px);}
+            to   { opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+<div class="tab-container">
+    <div class="tab-header">
+        <button class="tab-btn active" data-tab="tab1">탭 1</button>
+        <button class="tab-btn" data-tab="tab2">탭 2</button>
+        <button class="tab-btn" data-tab="tab3">탭 3</button>
+    </div>
+    <div class="tab-content active" id="tab1">
+        <h2>탭 1 내용</h2>
+        <p>여기는 첫 번째 탭의 콘텐츠입니다.</p>
+    </div>
+    <div class="tab-content" id="tab2">
+        <h2>탭 2 내용</h2>
+        <p>여기는 두 번째 탭의 콘텐츠입니다.</p>
+    </div>
+    <div class="tab-content" id="tab3">
+        <h2>탭 3 내용</h2>
+        <p>여기는 세 번째 탭의 콘텐츠입니다.</p>
+    </div>
+</div>
+
+<script>
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            // 버튼 active 초기화
+            tabBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            // 콘텐츠 active 초기화
+            tabContents.forEach(content => content.classList.remove("active"));
+            document.getElementById(btn.dataset.tab).classList.add("active");
+        });
+    });
+</script>
+</body>
+</html>

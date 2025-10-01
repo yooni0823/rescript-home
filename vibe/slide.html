@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>바닐라 JS 스와이퍼 (접근성 강화)</title>
+    <style>
+        :root {
+            --swiper-width: min(720px, 94vw);
+            --swiper-height: 360px;
+            --radius: 16px;
+            --shadow: 0 10px 30px rgba(0,0,0,.15);
+            --accent: #222;
+            --transition: .45s cubic-bezier(.22,.61,.36,1);
+        }
+
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background:
+                    radial-gradient(1200px 600px at 10% -10%, #ffe7f0 0%, transparent 40%),
+                    radial-gradient(800px 500px at 110% 10%, #e0f2ff 0%, transparent 40%),
+                    #f7f7fb;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding: 40px 16px;
+            color: #111;
+        }
+
+        .visually-hidden {
+            position: absolute !important;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0 0 0 0);
+            white-space: nowrap; border: 0;
+        }
+
+        .swiper {
+            width: var(--swiper-width);
+            position: relative;
+            user-select: none;
+        }
+
+        .swiper__viewport {
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            background: #fff;
+        }
+
+        .swiper__track {
+            display: flex;
+            width: 100%;
+            height: var(--swiper-height);
+            transition: transform var(--transition);
+            will-change: transform;
+            touch-action: pan-y;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .swiper__track { transition: none; }
+        }
+
+        .swiper__slide {
+            flex: 0 0 100%;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 24px;
+            color: #fff;
+            letter-spacing: .02em;
+        }
+
+        .is-1 { background: linear-gradient(135deg, #ff6b6b, #ff922b); }
+        .is-2 { background: linear-gradient(135deg, #845ef7, #5c7cfa); }
+        .is-3 { background: linear-gradient(135deg, #12b886, #20c997); }
+        .is-4 { background: linear-gradient(135deg, #339af0, #22b8cf); }
+        .is-5 { background: linear-gradient(135deg, #f06595, #e64980); }
+
+        .swiper__nav {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .swiper__btn {
+            pointer-events: auto;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(255,255,255,.9);
+            box-shadow: 0 4px 18px rgba(0,0,0,.18);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .swiper__btn:focus-visible { outline: 3px solid #222; }
+        .swiper__btn:hover { background: #fff; }
+        .swiper__btn--prev { left: -12px; }
+        .swiper__btn--next { right: -12px; }
+        .swiper__icon {
+            width: 18px; height: 18px;
+            border: solid var(--accent);
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+            margin-left: 4px;
+        }
+        .swiper__btn--prev .swiper__icon {
+            transform: rotate(225deg);
+            margin-left: 0; margin-right: 4px;
+        }
+
+        .swiper__dots {
+            margin-top: 14px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .swiper__dot {
+            width: 10px; height: 10px;
+            border-radius: 999px;
+            background: #cfd3da;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+        }
+        .swiper__dot[aria-selected="true"] {
+            width: 26px;
+            background: #222;
+        }
+        .swiper__dot:focus-visible { outline: 3px solid #222; }
+
+        @media (max-width: 560px) {
+            :root { --swiper-height: 260px; }
+            .swiper__btn--prev { left: -6px; }
+            .swiper__btn--next { right: -6px; }
+        }
+    </style>
+</head>
+<body>
+
+<div
+        class="swiper"
+        id="carousel"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="컬러 박스 슬라이더"
+        aria-describedby="carousel-help"
+>
+    <p id="carousel-help" class="visually-hidden">
+        좌우 화살표 키로 슬라이드를 이동할 수 있습니다. 탭으로 도트에 포커스한 뒤
+        좌우 화살표 또는 엔터/스페이스로 이동할 수 있습니다.
+    </p>
+
+    <!-- 상태 안내용 라이브 리전 -->
+    <p id="carousel-status" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+
+    <div class="swiper__viewport" aria-live="off">
+        <div class="swiper__track" id="carousel-track" role="group" aria-label="슬라이드 목록">
+            <div class="swiper__slide is-1" id="slide-1" role="group" aria-roledescription="slide" aria-label="1 / 5">Slide 1</div>
+            <div class="swiper__slide is-2" id="slide-2" role="group" aria-roledescription="slide" aria-label="2 / 5">Slide 2</div>
+            <div class="swiper__slide is-3" id="slide-3" role="group" aria-roledescription="slide" aria-label="3 / 5">Slide 3</div>
+            <div class="swiper__slide is-4" id="slide-4" role="group" aria-roledescription="slide" aria-label="4 / 5">Slide 4</div>
+            <div class="swiper__slide is-5" id="slide-5" role="group" aria-roledescription="slide" aria-label="5 / 5">Slide 5</div>
+        </div>
+
+        <div class="swiper__nav" aria-hidden="true">
+            <button
+                    class="swiper__btn swiper__btn--prev"
+                    type="button"
+                    aria-label="이전 슬라이드"
+                    aria-controls="carousel-track"
+                    id="btn-prev"
+            >
+                <span class="swiper__icon" aria-hidden="true"></span>
+            </button>
+            <button
+                    class="swiper__btn swiper__btn--next"
+                    type="button"
+                    aria-label="다음 슬라이드"
+                    aria-controls="carousel-track"
+                    id="btn-next"
+            >
+                <span class="swiper__icon" aria-hidden="true"></span>
+            </button>
+        </div>
+    </div>
+
+    <div
+            class="swiper__dots"
+            role="tablist"
+            aria-label="슬라이드 이동"
+            id="carousel-tabs"
+    ></div>
+</div>
+
+<script>
+    (() => {
+        const root = document.getElementById('carousel');
+        const track = document.getElementById('carousel-track');
+        const slides = Array.from(track.querySelectorAll('.swiper__slide'));
+        const prevBtn = document.getElementById('btn-prev');
+        const nextBtn = document.getElementById('btn-next');
+        const tabsWrap = document.getElementById('carousel-tabs');
+        const status = document.getElementById('carousel-status');
+
+        const total = slides.length;
+        let index = 0;
+
+        // 도트(탭) 생성
+        const tabs = slides.map((slide, i) => {
+            const b = document.createElement('button');
+            b.className = 'swiper__dot';
+            b.type = 'button';
+            b.id = `tab-${i+1}`;
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-controls', slide.id);
+            b.setAttribute('aria-label', `${i + 1}번 슬라이드로 이동`);
+            b.addEventListener('click', () => goTo(i, { fromTab: true }));
+            b.addEventListener('keydown', (e) => onTabKeydown(e, i));
+            tabsWrap.appendChild(b);
+            return b;
+        });
+
+        function announce() {
+            // 라이브 리전에 현재 상태 안내
+            status.textContent = `총 ${total}개 중 ${index + 1}번째 슬라이드`;
+        }
+
+        function updateButtonsLabel() {
+            prevBtn.setAttribute('aria-label', `이전 슬라이드 (현재 ${index + 1}/${total})`);
+            nextBtn.setAttribute('aria-label', `다음 슬라이드 (현재 ${index + 1}/${total})`);
+        }
+
+        function updateSlidesA11y() {
+            slides.forEach((s, i) => {
+                const active = i === index;
+                s.setAttribute('aria-hidden', String(!active));
+                // 필요시 포커스 가능한 내부 요소가 있다면 여기서 토글하세요.
+            });
+        }
+
+        function updateTabsA11y() {
+            tabs.forEach((t, i) => {
+                const active = i === index;
+                t.setAttribute('aria-selected', String(active));
+                t.setAttribute('tabindex', active ? '0' : '-1');
+            });
+        }
+
+        function updateTransform() {
+            track.style.transform = `translateX(${index * -100}%)`;
+        }
+
+        function updateAll() {
+            updateTransform();
+            updateSlidesA11y();
+            updateTabsA11y();
+            updateButtonsLabel();
+            announce();
+        }
+
+        function goTo(i, { fromTab = false } = {}) {
+            index = (i + total) % total; // 순환
+            updateAll();
+            if (fromTab) {
+                // 탭에서 선택 시, 선택된 탭에 포커스 유지(로빙 탭인덱스)
+                tabs[index].focus();
+            }
+        }
+
+        function next() { goTo(index + 1); }
+        function prev() { goTo(index - 1); }
+
+        nextBtn.addEventListener('click', next);
+        prevBtn.addEventListener('click', prev);
+
+        // 캐러셀 전체 키보드 네비게이션 (좌/우)
+        root.addEventListener('keydown', (e) => {
+            // 탭리스트에 포커스가 있을 때는 onTabKeydown이 처리
+            if (e.target.closest('#carousel-tabs')) return;
+            if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+            if (e.key === 'ArrowLeft')  { e.preventDefault(); prev(); }
+        });
+
+        // 탭 키보드 네비게이션: 좌/우, Home/End, Enter/Space
+        function onTabKeydown(e, tabIndex) {
+            const last = total - 1;
+            let targetIndex = tabIndex;
+
+            switch (e.key) {
+                case 'ArrowRight':
+                    e.preventDefault();
+                    targetIndex = (tabIndex + 1) % total;
+                    tabs[targetIndex].focus();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    targetIndex = (tabIndex - 1 + total) % total;
+                    tabs[targetIndex].focus();
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    tabs[0].focus();
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    tabs[last].focus();
+                    break;
+                case 'Enter':
+                case ' ':
+                    e.preventDefault();
+                    goTo(targetIndex, { fromTab: true });
+                    break;
+            }
+        }
+
+        // 드래그/스와이프
+        let startX = 0, currentX = 0, isDragging = false, lock = false;
+
+        const onStart = (x) => {
+            if (lock) return;
+            isDragging = true;
+            startX = currentX = x;
+            track.style.transition = 'none';
+        };
+        const onMove = (x) => {
+            if (!isDragging) return;
+            currentX = x;
+            const dx = currentX - startX;
+            track.style.transform = `translateX(calc(${index * -100}% + ${dx}px))`;
+        };
+        const onEnd = () => {
+            if (!isDragging) return;
+            isDragging = false;
+            track.style.transition = '';
+            const dx = currentX - startX;
+            const threshold = Math.min(120, root.clientWidth * 0.18);
+            if (dx <= -threshold) next();
+            else if (dx >= threshold) prev();
+            else updateTransform();
+            lock = true;
+            setTimeout(() => (lock = false), 220);
+        };
+
+        track.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX), {passive: true});
+        track.addEventListener('touchmove',  (e) => onMove(e.touches[0].clientX), {passive: true});
+        track.addEventListener('touchend', onEnd);
+        track.addEventListener('mousedown', (e) => onStart(e.clientX));
+        window.addEventListener('mousemove', (e) => onMove(e.clientX));
+        window.addEventListener('mouseup', onEnd);
+
+        // 초기화
+        function init() {
+            // 첫 슬라이드만 표시, 나머지 aria-hidden
+            updateAll();
+            // 로빙 탭인덱스: 활성 탭만 tab으로 접근
+            tabs[index].setAttribute('tabindex', '0');
+            for (let i = 1; i < tabs.length; i++) tabs[i].setAttribute('tabindex', '-1');
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
